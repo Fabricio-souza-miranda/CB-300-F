@@ -1,0 +1,360 @@
+/* Design System (Baseado no iOS Dark Mode) */
+:root {
+    --bg-base: #000000;
+    --bg-panel: #1C1C1E;
+    --bg-panel-hover: #2C2C2E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #8E8E93;
+    --divider: #38383A;
+    
+    --color-blue: #0A84FF;
+    --color-green: #30D158;
+    --color-orange: #FF9F0A;
+    --color-red: #FF453A;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-bottom: 60px;
+}
+
+/* Header */
+.app-header {
+    padding: 10px 0 30px 0;
+}
+
+.app-header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.app-header p {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Painéis Padrão */
+.panel {
+    background-color: var(--bg-panel);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--divider);
+    margin: 20px 0;
+}
+
+/* Hodômetro / Odometer */
+.odometer-panel {
+    text-align: center;
+}
+
+.input-wrapper label, .total-wrapper label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.huge-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 64px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+.huge-input::placeholder {
+    color: #38383A;
+}
+
+.total-wrapper h3 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.total-wrapper small {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Títulos das Seções */
+.section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    margin-left: 4px;
+}
+
+/* Cards das Peças */
+.cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card {
+    background-color: var(--bg-panel);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.part-name {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.part-status {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    text-transform: uppercase;
+}
+
+.track-bar {
+    background-color: var(--divider);
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.fill-bar {
+    height: 100%;
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.4s ease, background-color 0.4s;
+}
+
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.card-info b {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Cores de Status (Estilo iOS) */
+.status-good { color: var(--color-green); background: rgba(48, 209, 88, 0.15); }
+.status-warn { color: var(--color-orange); background: rgba(255, 159, 10, 0.15); }
+.status-danger { color: var(--color-red); background: rgba(255, 69, 58, 0.15); }
+
+.bg-good { background-color: var(--color-green); }
+.bg-warn { background-color: var(--color-orange); }
+.bg-danger { background-color: var(--color-red); }
+
+/* Botões */
+.btn {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.97);
+    opacity: 0.8;
+}
+
+.primary-btn {
+    background-color: var(--color-blue);
+    color: white;
+}
+
+.secondary-btn {
+    background-color: var(--bg-panel-hover);
+    color: var(--color-blue);
+}
+
+.outline-btn {
+    background-color: transparent;
+    color: var(--color-blue);
+    border: 1px solid var(--divider);
+}
+
+.small-btn {
+    padding: 10px 16px;
+    font-size: 14px;
+    width: auto;
+    border-radius: 100px;
+}
+
+/* Inputs Menores */
+.manual-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.manual-header h3 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.helper-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 16px 0;
+}
+
+.inputs-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.input-box input {
+    background-color: var(--bg-panel-hover);
+    border: none;
+    color: var(--text-primary);
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 17px;
+    outline: none;
+}
+
+.mt-15 { margin-top: 15px; }
+
+/* Ajuste Manual (Espaçamento extra no topo para separar dos cards) */
+.manual-panel {
+    margin-top: 50px;
+}
+
+/* Auxiliares */
+.hidden { display: none !important; }
+
+/* Modal Estilo iOS Alert */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 320px;
+    background-color: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 14px;
+    text-align: center;
+    padding-top: 20px;
+    overflow: hidden;
+}
+
+.modal-box h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    padding: 0 16px;
+}
+
+.modal-box p {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    padding: 0 16px;
+    line-height: 1.3;
+}
+
+.modal-actions {
+    display: flex;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 14px;
+    font-size: 17px;
+    cursor: pointer;
+    color: var(--color-blue);
+}
+
+.modal-btn:active {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.confirm-btn {
+    font-weight: 600;
+    border-left: 1px solid rgba(255,255,255,0.1);
+}
+
+.cancel-btn {
+    font-weight: 400;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

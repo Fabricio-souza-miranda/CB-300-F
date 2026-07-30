@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CB 300F Twister</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>CB 300F</h1>
+            <p>Manutenção</p>
+        </header>
+
+        <main>
+            <!-- Painel Principal de Hodômetro -->
+            <section class="panel odometer-panel">
+                <div class="input-wrapper">
+                    <label>KM DO PAINEL DA MOTO</label>
+                    <input type="number" id="input-km-atual" class="huge-input" placeholder="0" inputmode="numeric">
+                </div>
+                
+                <button id="btn-reset-painel" class="btn outline-btn small-btn">Zerar Painel</button>
+                
+                <div class="divider"></div>
+
+                <div class="total-wrapper">
+                    <label>VIDA TOTAL DA MOTO</label>
+                    <h3><span id="total-km">0</span> <small>km</small></h3>
+                </div>
+            </section>
+
+            <h2 class="section-title">Desgaste das Peças</h2>
+
+            <section id="dash-cards" class="cards-grid">
+                <!-- Cards renderizados pelo JS -->
+            </section>
+
+            <!-- Configurações Manuais -->
+            <section class="panel manual-panel">
+                <div class="manual-header" id="toggle-manual">
+                    <h3>Ajuste Histórico Manual</h3>
+                    <span id="manual-icon" class="icon-chevron">▼</span>
+                </div>
+                <div id="manual-content" class="hidden manual-body">
+                    <p class="helper-text">Insira o <b>KM TOTAL</b> de quando você trocou a peça.</p>
+                    <div class="inputs-grid">
+                        <div class="input-box">
+                            <label>Último Óleo</label>
+                            <input type="number" id="manual-oleo" inputmode="numeric">
+                        </div>
+                        <div class="input-box">
+                            <label>Filtro de Óleo</label>
+                            <input type="number" id="manual-filtro-oleo" inputmode="numeric">
+                        </div>
+                        <div class="input-box">
+                            <label>Filtro de Ar</label>
+                            <input type="number" id="manual-filtro-ar" inputmode="numeric">
+                        </div>
+                        <div class="input-box">
+                            <label>Filtro de Combustível</label>
+                            <input type="number" id="manual-filtro-combustivel" inputmode="numeric">
+                        </div>
+                        <div class="input-box">
+                            <label>Vela de Ignição</label>
+                            <input type="number" id="manual-vela-ignicao" inputmode="numeric">
+                        </div>
+                        <div class="input-box">
+                            <label>Corrente (Lubrificar)</label>
+                            <input type="number" id="manual-corrente" inputmode="numeric">
+                        </div>
+                    </div>
+                    <button id="btn-save-manual" class="btn primary-btn mt-15">Salvar Histórico</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Estilo iOS -->
+    <div id="custom-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h3 id="modal-title">Título</h3>
+            <p id="modal-desc">Mensagem</p>
+            <div class="modal-actions">
+                <button id="modal-btn-cancel" class="modal-btn cancel-btn">Cancelar</button>
+                <button id="modal-btn-confirm" class="modal-btn confirm-btn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
